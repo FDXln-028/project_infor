@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Alifandra · Portfolio Pelajar Kreatif</title>
+    <!-- Google Fonts: Poppins + Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0c0c0e;
+            font-family: 'Inter', sans-serif;
+            color: #eef2ff;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* loading screen */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0c;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 1rem;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+        .loader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #2a2a2e;
+            border-top: 3px solid #a78bfa;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg);}
+            100% { transform: rotate(360deg);}
+        }
+        .loader p {
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            color: #c4b5fd;
+        }
+
+        /* custom cursor (ringan) */
+        .custom-cursor {
+            width: 28px;
+            height: 28px;
+            border: 1.5px solid #b4adff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            transition: 0.08s linear;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+        }
+        body:hover .custom-cursor {
+            opacity: 0.5;
+        }
+
+        /* scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6b5b95;
+            border-radius: 8px;
+        }
+
+        /* navbar glass */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            background: rgba(10, 10, 14, 0.6);
+            z-index: 1000;
+            transition: 0.3s;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #e0e7ff, #b9a9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+        }
+        .nav-links a {
+            color: #ddddf5;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #c4b5fd;
+        }
+        .menu-icon {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+        section {
+            padding: 90px 0 70px;
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.3px;
+            background: linear-gradient(to right, #f0f0ff, #cdc2ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #2c2c32, #18181c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            border: 3px solid rgba(167, 139, 250, 0.5);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+        }
+        .profile-img img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero .status {
+            background: rgba(167, 139, 250, 0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #c4b5fd;
+        }
+        .hero .quote {
+            max-width: 500px;
+            font-style: italic;
+            font-weight: 300;
+            color: #bcbce6;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(30,30,36,0.8);
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+        .btn-primary {
+            background: #6d5acf;
+            border: none;
+            box-shadow: 0 0 12px rgba(109, 90, 207, 0.3);
+        }
+        .btn-primary:hover {
+            background: #8b74f0;
+            transform: translateY(-3px);
+        }
+        .btn-outline:hover {
+            background: rgba(109, 90, 207, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* card glass */
+        .glass-card {
+            background: rgba(25, 25, 32, 0.55);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(167, 139, 250, 0.4);
+        }
+
+        /* about grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .info-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+        .info-item {
+            background: #1f1f26;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* skill bar */
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+        .progress-bar {
+            background: #2a2a32;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .progress {
+            background: linear-gradient(90deg, #a78bfa, #6d5acf);
+            width: 0%;
+            height: 8px;
+            border-radius: 12px;
+            transition: width 1s ease;
+        }
+
+        /* project card */
+        .projects-grid, .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+        }
+        .project-card {
+            background: #18181e;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.2s;
+            border: 1px solid #2c2c34;
+        }
+        .project-img {
+            height: 160px;
+            background: #25252e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #b8a9ff;
+        }
+        .project-card h3 {
+            margin: 1rem 1rem 0.5rem;
+        }
+        .project-card p {
+            margin: 0 1rem 1rem;
+            font-size: 0.85rem;
+            color: #bfc0e0;
+        }
+        .project-card .btn-small {
+            margin: 0 1rem 1.2rem;
+            display: inline-block;
+            background: none;
+            border: 1px solid #6b5b95;
+            padding: 6px 16px;
+            border-radius: 30px;
+            color: #cbbfff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+        .project-card .btn-small:hover {
+            background: #6b5b95;
+            color: white;
+        }
+
+        /* prestasi cards */
+        .achievement-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+        .achieve-card {
+            background: rgba(20,20,28,0.7);
+            padding: 1rem 1.3rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .timeline-item {
+            background: #14141a;
+            padding: 1rem 1.5rem;
+            border-radius: 24px;
+            border-left: 4px solid #a78bfa;
+        }
+
+        /* galeri grid (pinterest style) */
+        .gallery-grid {
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        }
+        .gallery-card {
+            background: #1c1c22;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .gallery-card i {
+            font-size: 2rem;
+            color: #b19eff;
+        }
+        .gallery-card span {
+            font-size: 0.7rem;
+            color: #b0b0d0;
+        }
+
+        /* contact */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .social-link {
+            background: #1a1a22;
+            padding: 1rem;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: #ddddf5;
+            transition: 0.2s;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            background: #1e1e26;
+            border: 1px solid #2e2e38;
+            border-radius: 24px;
+            color: white;
+            outline: none;
+        }
+        .contact-form button {
+            background: #6d5acf;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 40px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid #212128;
+            font-size: 0.8rem;
+        }
+
+        /* jam digital & quote */
+        .top-bar-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(8px);
+            padding: 8px 20px;
+            border-radius: 60px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .digital-clock, .motivation-quote {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* animasi fade-in */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 800px) {
+            .navbar .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(10,10,14,0.95);
+                backdrop-filter: blur(20px);
+                width: 60%;
+                padding: 2rem;
+                border-radius: 20px;
+                transition: 0.3s;
+                gap: 1.5rem;
+            }
+            .navbar .nav-links.active {
+                right: 5%;
+            }
+            .menu-icon {
+                display: block;
+            }
+            .about-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+        .bg-music {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1e1e28;
+            border-radius: 50px;
+            padding: 8px 12px;
+            backdrop-filter: blur(8px);
+            z-index: 99;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+    <div class="spinner"></div>
+    <p>✦ memuat ruang kreatif ✦</p>
+</div>
+<div class="custom-cursor" id="cursor"></div>
+<div class="bg-music" id="musicToggle">
+    <i class="fas fa-music"></i> <span>🎵 Lofi</span>
+</div>
+<audio id="bgAudio" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<nav class="navbar">
+    <div class="logo">dlans.dev</div>
+    <div class="menu-icon" id="menuIcon"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="#hero">Beranda</a>
+        <a href="#about">Tentang</a>
+        <a href="#skills">Skill</a>
+        <a href="#projects">Project</a>
+        <a href="#achievement">Prestasi</a>
+        <a href="#contact">Kontak</a>
+    </div>
+</nav>
+
+<main class="container">
+    <!-- hero section -->
+    <section id="hero" class="hero fade-up">
+        <div class="top-bar-info">
+            <div class="digital-clock" id="clock">--:--:--</div>
+            <div class="motivation-quote" id="dailyQuote">✨ "Kreativitas adalah intelijensi yang bersenang-senang"</div>
+        </div>
+        <div class="profile-img">
+            <img src="./img/foto2.jpeg" alt="Foto profil pelajar">
+        </div>
+        <h1>Muhammad Fadlan</h1>
+        <div class="status">Student & Creative Learner</div>
+        <div class="quote">“Masa depan milik mereka yang percaya pada mimpi dan karyanya.”</div>
+        <div class="btn-group">
+            <a href="#about" class="btn btn-primary">Tentang Saya</a>
+            <a href="#projects" class="btn btn-outline">Lihat Portofolio</a>
+        </div>
+    </section>
+
+    <!-- about -->
+    <section id="about" class="fade-up">
+        <h2>📖 Tentang Saya</h2>
+        <div class="about-grid">
+            <div class="glass-card">
+                <p style="line-height:1.5">Saya adalah seorang pelajar yang memiliki minat dalam dunia teknologi, desain, editing, dan kreativitas digital. Saya suka mempelajari hal baru, mengembangkan kemampuan diri, serta membuat karya kreatif dan modern.</p>
+                <div class="info-list">
+                    <span class="info-item">🎨 Desain Grafis</span>
+                    <span class="info-item">💻 Coding</span>
+                    <span class="info-item">🎬 Editing</span>
+                    <span class="info-item">📸 Fotografi</span>
+                </div>
+            </div>
+            <div class="glass-card">
+                <p><i class="fas fa-heart" style="color:#a78bfa"></i> <strong>Hobi</strong> : Menggambar digital, edit video, coding mini project</p>
+                <p><i class="fas fa-rocket"></i> <strong>Cita-cita</strong> : UI/UX Designer & Creative Technologist</p>
+                <p><i class="fas fa-bolt"></i> <strong>Motivasi</strong> : “Jadilah versi terbaik dari dirimu hari ini”</p>
+                <p><i class="fas fa-smile"></i> <strong>Kepribadian</strong> : Kreatif, tekun, dan suka tantangan</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- skill dengan progress bar modern -->
+    <section id="skills" class="fade-up">
+        <h2>⚡ Skill / Keahlian</h2>
+        <div class="glass-card">
+            <div class="skill-item"><div class="skill-name"><span>HTML & CSS</span><span>85%</span></div><div class="progress-bar"><div class="progress" data-width="85"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>JavaScript Dasar</span><span>70%</span></div><div class="progress-bar"><div class="progress" data-width="70"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Editing Video</span><span>80%</span></div><div class="progress-bar"><div class="progress" data-width="80"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Desain Grafis</span><span>78%</span></div><div class="progress-bar"><div class="progress" data-width="78"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Public Speaking</span><span>75%</span></div><div class="progress-bar"><div class="progress" data-width="75"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Content Creator</span><span>82%</span></div><div class="progress-bar"><div class="progress" data-width="82"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Microsoft Office</span><span>90%</span></div><div class="progress-bar"><div class="progress" data-width="90"></div></div></div>
+        </div>
+    </section>
+
+    <!-- projects -->
+    <section id="projects" class="fade-up">
+        <h2>📁 Project / Hasil Karya</h2>
+        <div class="projects-grid">
+            <div class="project-card"><div class="project-img"><i class="fas fa-code"></i></div><h3>Website Portofolio</h3><p>website sejarah.</p><a href="https://megannanda26.github.io/Project-Sejarah/" class="btn-small">Lihat detail →</a></div>
+            <div class="project-card"><div class="project-img"><i class="fas fa-video"></i></div><h3>Video Editing</h3><p>video pasaran website.</p><a href="https://www.instagram.com/reel/DWwN2QjkglW/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" class="btn-small">Lihat detail →</a></div>
+            <div class="project-card"><div class="project-img"><i class="fas fa-chalkboard"></i></div><h3>Sertifikat</h3><p>Sertifikat.</p><a href="https://jurnalku.smkwikrama.sch.id/explore/12511164?tab=certificates" class="btn-small">Lihat detail →</a></div>
+        </div>
+    </section>
+
+    <!-- prestasi section -->
+    <section id="achievement" class="fade-up">
+        <h2>🏆 Prestasi & Kegiatan</h2>
+        <div class="achievement-flex">
+            <div class="achieve-card"><i class="fas fa-certificate fa-lg"></i> Sertifikat Web Dev</div>
+            <div class="achieve-card"><i class="fas fa-users"></i> Ketua OSIS</div>
+            <div class="achieve-card"><i class="fas fa-trophy"></i> Juara Desain 2024</div>
+            <div class="achieve-card"><i class="fas fa-microphone"></i> MC Sekolah</div>
+        </div>
+    </section>
+
+    <!-- pendidikan timeline & pengalaman -->
+    <section id="education" class="fade-up">
+        <h2>🎓 Pendidikan & Pengalaman</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;" class="responsive-pengalaman">
+            <div class="glass-card"><h3>📚 Timeline Pendidikan</h3><div class="timeline"><div class="timeline-item">SDN Cipayung girang 01 (2017-2022)</div><div class="timeline-item">SMP Islam miftahul huda (2022-2025)</div><div class="timeline-item"> SMK Wikrama Bogor (2025-sekarang)</div></div></div>
+            <div class="glass-card"><h3>✨ Pengalaman & Ekstra</h3><div class="timeline"><div class="timeline-item">⚡ Anggota IT Club & Desain Grafis</div><div class="timeline-item">🎬 Tim Kreatif Konten Sekolah</div><div class="timeline-item">🤝 Relawan Mengajar Digital</div><div class="timeline-item">📸 Dokumentasi Event Sekolah</div></div></div>
+        </div>
+    </section>
+
+    <!-- galeri seperti pinterest -->
+    <section id="gallery" class="fade-up">
+        <h2>📸 Galeri Kreatif</h2>
+        <div class="gallery-grid">
+            <div class="gallery-card"><i class="fas fa-school fa-2x"></i><span>Kegiatan Sekolah</span></div>
+            <div class="gallery-card"><i class="fas fa-award fa-2x"></i><span>Sertifikat</span></div>
+            <div class="gallery-card"><i class="fas fa-pen-fancy fa-2x"></i><span>Hasil Desain</span></div>
+            <div class="gallery-card"><i class="fas fa-camera fa-2x"></i><span>Dokumentasi Project</span></div>
+            <div class="gallery-card"><i class="fas fa-image fa-2x"></i><span>Foto Aesthetic</span></div>
+            <div class="gallery-card"><i class="fas fa-video fa-2x"></i><span>Behind The Scene</span></div>
+        </div>
+    </section>
+
+    <!-- contact -->
+    <section id="contact" class="fade-up">
+        <h2>📬 Kontak & Sosial Media</h2>
+        <div class="contact-wrapper">
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-instagram fa-lg"></i> @alif.creative</a>
+                <a href="#" class="social-link"><i class="fab fa-tiktok"></i> @alifandz_</a>
+                <a href="#" class="social-link"><i class="fab fa-whatsapp"></i> +62 812 3456 789</a>
+                <a href="#" class="social-link"><i class="fas fa-envelope"></i> alif.student@creative.id</a>
+            </div>
+            <div class="contact-form glass-card">
+                <input type="text" placeholder="Nama Kamu" id="contactName">
+                <input type="email" placeholder="Email">
+                <textarea rows="3" placeholder="Pesan atau kolaborasi..."></textarea>
+                <button id="sendMsg">Kirim Pesan ✨</button>
+            </div>
+        </div>
+    </section>
+</main>
+<footer>
+    <p>© 2025 Alifandra Zayn — Student Portfolio | #NextGenCreative</p>
+</footer>
+
+<script>
+    // loading
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const loader = document.getElementById('loader');
+            loader.classList.add('hide');
+        }, 900);
+    });
+
+    // cursor effect
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+
+    // menu mobile
+    const menuIcon = document.getElementById('menuIcon');
+    const navLinks = document.getElementById('navLinks');
+    menuIcon.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+
+    // smooth scroll + close mobile
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href').substring(1);
+            const targetElem = document.getElementById(targetId);
+            if(targetElem) targetElem.scrollIntoView({ behavior: 'smooth' });
+            navLinks.classList.remove('active');
+        });
+    });
+    document.querySelectorAll('.btn-group .btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const href = btn.getAttribute('href');
+            if(href && href !== '#') {
+                const sec = document.querySelector(href);
+                if(sec) sec.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // progress bar animation on view
+    const progressBars = document.querySelectorAll('.progress');
+    const animateProgress = () => {
+        progressBars.forEach(bar => {
+            const width = bar.getAttribute('data-width');
+            const rect = bar.getBoundingClientRect();
+            if(rect.top < window.innerHeight - 100 && rect.bottom > 0 && bar.style.width === '') {
+                bar.style.width = width + '%';
+            }
+        });
+    };
+    window.addEventListener('scroll', animateProgress);
+    animateProgress();
+
+    // fade-in on scroll
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+    fadeElements.forEach(el => observer.observe(el));
+
+    // jam digital
+    function updateClock() {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute:'2-digit', second:'2-digit' });
+        document.getElementById('clock').innerText = `🕒 ${timeStr}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // quotes motivasi berganti
+    const quotes = ["✨ " + "Kreativitas menular, sebarkan!", "🚀 " + "Belajar hari ini, menang esok!", "🎨 " + "Desain mimpi, wujudkan nyata", "💡 " + "Pelajar kreatif = pengubah masa depan"];
+    let idx = 0;
+    setInterval(() => {
+        const quoteBox = document.getElementById('dailyQuote');
+        if(quoteBox) quoteBox.innerText = quotes[idx % quotes.length];
+        idx++;
+    }, 7000);
+
+    // musik background opsional
+    const musicBtn = document.getElementById('musicToggle');
+    const audio = document.getElementById('bgAudio');
+    let musicPlaying = false;
+    musicBtn.addEventListener('click', () => {
+        if(musicPlaying) {
+            audio.pause();
+            musicBtn.innerHTML = '<i class="fas fa-music"></i> 🔇';
+        } else {
+            audio.play().catch(e=>console.log("autoplay restricted"));
+            musicBtn.innerHTML = '<i class="fas fa-music"></i> 🎵';
+        }
+        musicPlaying = !musicPlaying;
+    });
+
+    // notifikasi form
+    const sendBtn = document.getElementById('sendMsg');
+    if(sendBtn) sendBtn.addEventListener('click', () => alert("✨ Terima kasih! Akan segera kubalas pesanmu ✨"));
+</script>
+</body>
+</html>
